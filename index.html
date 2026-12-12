@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header bar: app title and theme toggle -->
+  <header class="app-header">
+    <h1 class="app-title">Expense &amp; Budget Visualizer</h1>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">Toggle theme</button>
+  </header>
+
+  <!-- Summary strip: Balance, Monthly Spending, Spending Limit control -->
+  <section class="summary-strip" aria-label="Spending summary">
+    <div class="summary-card" id="balance-card">
+      <h2 class="summary-label">Total Balance</h2>
+      <p class="summary-value" id="balance-value">0.00</p>
+    </div>
+    <div class="summary-card" id="monthly-card">
+      <h2 class="summary-label">Monthly Spending</h2>
+      <p class="summary-value" id="monthly-value">0.00</p>
+    </div>
+    <div class="summary-card" id="limit-card">
+      <h2 class="summary-label">Spending Limit</h2>
+      <form id="limit-form" class="limit-form" novalidate>
+        <label class="field-label" for="limit-input">Set monthly limit</label>
+        <!-- type="text" + inputmode="decimal" mirrors the Amount field: a
+             type="number" input sanitizes unparsable entries to an empty
+             string before the script can reject them with a message. -->
+        <input id="limit-input" class="text-input" type="text" inputmode="decimal" placeholder="e.g. 500" />
+        <button id="limit-save" class="btn btn-primary" type="submit">Save limit</button>
+      </form>
+      <p id="limit-message" class="form-message" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- Main responsive grid -->
+  <main class="layout-grid">
+    <!-- Form panel: transaction input and custom category control -->
+    <section class="panel form-panel" aria-label="Add expense">
+      <h2 class="panel-title">Add Expense</h2>
+      <form id="transaction-form" class="transaction-form" novalidate>
+        <div class="form-field">
+          <label class="field-label" for="item-name">Item Name</label>
+          <input id="item-name" class="text-input" type="text" placeholder="e.g. Lunch" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="item-amount">Amount</label>
+          <input id="item-amount" class="text-input" type="text" inputmode="decimal" placeholder="e.g. 12.50" />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="item-category">Category</label>
+          <select id="item-category" class="text-input">
+            <option value="">Select a category</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+        </div>
+        <button id="add-transaction" class="btn btn-primary" type="submit">Add expense</button>
+      </form>
+      <p id="form-message" class="form-message" role="alert"></p>
+
+      <div class="category-control">
+        <h3 class="subsection-title">Add Custom Category</h3>
+        <form id="category-form" class="category-form" novalidate>
+          <label class="field-label" for="category-name">Category name</label>
+          <input id="category-name" class="text-input" type="text" placeholder="e.g. Groceries" autocomplete="off" />
+          <button id="add-category" class="btn btn-secondary" type="submit">Add category</button>
+        </form>
+        <p id="category-message" class="form-message" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Chart panel: inline SVG pie chart and legend -->
+    <section class="panel chart-panel" aria-label="Spending distribution chart">
+      <h2 class="panel-title">Spending by Category</h2>
+      <div class="chart-wrap">
+        <svg id="chart" class="pie-chart" viewBox="0 0 200 200" role="img" aria-label="Pie chart of spending by category">
+          <circle class="chart-placeholder" cx="100" cy="100" r="80" />
+          <text class="chart-caption" x="100" y="105" text-anchor="middle">No spending yet</text>
+        </svg>
+        <ul id="chart-legend" class="chart-legend" aria-label="Chart legend"></ul>
+      </div>
+    </section>
+
+    <!-- Transaction list panel -->
+    <section class="panel list-panel" aria-label="Transaction list">
+      <h2 class="panel-title">Transactions</h2>
+      <ul id="transaction-list" class="transaction-list">
+        <li class="empty-state" id="list-empty">No transactions yet. Add your first expense above.</li>
+      </ul>
+    </section>
+  </main>
+ 
+  <script src="js/app.js"></script>
+</body>
+</html>

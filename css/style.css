@@ -1,0 +1,415 @@
+/* ============================================================
+   Expense & Budget Visualizer — single stylesheet
+   Theming via CSS custom properties switched by data-theme
+   ============================================================ */
+
+/* ---------- Theme palettes ---------- */
+
+:root[data-theme='light'] {
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef1f4;
+  --color-text: #1c2530;
+  --color-text-muted: #5c6a7a;
+  --color-border: #d5dce3;
+  --color-primary: #2f6fed;
+  --color-primary-text: #ffffff;
+  --color-secondary-surface: #e4ebf7;
+  --color-secondary-text: #1c3f88;
+  --color-warning-border: #d94f2b;
+  --color-warning-text: #b23415;
+  --color-warning-bg: #fdece7;
+  --color-placeholder: #c7ced6;
+  --color-scroll-thumb: #b6c0ca;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #14181f;
+  --color-surface: #1e242e;
+  --color-surface-alt: #262e3a;
+  --color-text: #e8edf3;
+  --color-text-muted: #9aa7b5;
+  --color-border: #333d4b;
+  --color-primary: #4c8dff;
+  --color-primary-text: #0d1320;
+  --color-secondary-surface: #223048;
+  --color-secondary-text: #a8c6ff;
+  --color-warning-border: #ff7a5c;
+  --color-warning-text: #ff9b82;
+  --color-warning-bg: #33201b;
+  --color-placeholder: #3a4452;
+  --color-scroll-thumb: #455263;
+}
+
+/* ---------- Base / typography ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---------- Header bar ---------- */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-title {
+  font-size: 1.25rem;
+}
+
+.theme-toggle {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+}
+
+/* ---------- Summary strip ---------- */
+
+.summary-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.summary-value {
+  margin: 0.25rem 0 0;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  /* Long formatted numbers must not overflow the card on narrow screens. */
+  overflow-wrap: anywhere;
+}
+
+/* Warning palette (Requirement 8): applied via .limit-exceeded
+   on the monthly spending card. */
+#monthly-card.limit-exceeded {
+  border-color: var(--color-warning-border);
+  background-color: var(--color-warning-bg);
+}
+
+#monthly-card.limit-exceeded .summary-label {
+  color: var(--color-warning-text);
+}
+
+#monthly-card.limit-exceeded .summary-value {
+  color: var(--color-warning-text);
+}
+
+/* ---------- Layout grid ---------- */
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 0 1rem 1.5rem;
+}
+
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.panel-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.subsection-title {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Forms ---------- */
+
+.transaction-form,
+.category-form,
+.limit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.text-input {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.text-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary-surface);
+  color: var(--color-secondary-text);
+}
+
+.category-control {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+/* Inline alert messages (Requirements 2 and 7) */
+.form-message {
+  min-height: 1.25em;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-warning-text);
+}
+
+/* ---------- Chart panel ---------- */
+
+.chart-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pie-chart {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.chart-placeholder {
+  fill: var(--color-placeholder);
+}
+
+.chart-caption {
+  fill: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.chart-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* Custom category names can be single long unbreakable words;
+   let them wrap instead of widening the panel past the viewport. */
+.chart-legend li span {
+  overflow-wrap: anywhere;
+}
+
+.legend-swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+  display: inline-block;
+  flex: none;
+}
+
+/* ---------- Transaction list ---------- */
+
+.transaction-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-color: var(--color-scroll-thumb) transparent;
+}
+
+.transaction-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  flex-wrap: wrap;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.transaction-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.transaction-category {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.transaction-amount {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+.delete-btn {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-warning-text);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex: none;
+}
+
+/* Empty-state styling */
+.empty-state {
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: 1rem;
+  text-align: center;
+  border: 1px dashed var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface-alt);
+}
+
+/* ---------- Responsive breakpoints ---------- */
+
+/* Multi-column layout at 768px and wider (Requirement 11.2) */
+@media (min-width: 768px) {
+  .summary-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .layout-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-panel {
+    grid-column: 1;
+  }
+
+  .chart-panel {
+    grid-column: 2;
+  }
+
+  .list-panel {
+    grid-column: 1 / -1;
+  }
+
+  .chart-wrap {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .chart-legend {
+    width: auto;
+    min-width: 12rem;
+  }
+}
+
+/* Narrow phone screens down to 375px (Requirement 11.1) */
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 1.05rem;
+  }
+
+  .summary-value {
+    font-size: 1.35rem;
+  }
+}
